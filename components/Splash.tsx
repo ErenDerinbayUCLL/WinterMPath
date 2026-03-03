@@ -2,7 +2,7 @@ import {Button, Group, Stack, Text, Box, Image} from "@mantine/core";
 
 export const Splash = () => {
     return (
-        <Group p={64} justify="space-around" align="center" style={{ borderBottom: "1px solid #d0e4f7" }} bg="lightBlue.1">
+        <Group p={64} justify="space-around" align="center" style={{ borderBottom: "1px solid #d0e4f7" }} bg="lightBlue.2">
             <Stack w={"50%"}>
                 <Stack gap={0}>
                     <Text fz="100" c="blue"
@@ -25,7 +25,7 @@ export const Splash = () => {
                     </Text>
                 </Stack>
 
-                <Text>
+                <Text w={800}>
                     Europe is facing inflation, war, and an energy crisis. We&#39;re tracking the mental well-being of Flemish citizens through daily surveys, which helps us understand how uncertainty shapes the human mind.
                 </Text>
                 <Group>

@@ -26,7 +26,7 @@ export const theme = createTheme({
             '#155287', // 6
             '#0e3b5d', // 7
             '#062533', // 8
-            '#00100a', // 9 - darkest
+            '#011336', // 9 - darkest
         ],
     },
 });

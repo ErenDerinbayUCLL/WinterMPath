@@ -1,4 +1,5 @@
 import "@mantine/core/styles.css";
+import '@mantine/charts/styles.css';
 import "../styles/globals.css";
 import Head from "next/head";
 import { MantineProvider } from "@mantine/core";
