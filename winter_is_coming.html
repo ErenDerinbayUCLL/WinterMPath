@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winter is Coming — Mental Health in Uncertain Times</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0b0f1a;
+    --deep: #0d1b2e;
+    --navy: #112240;
+    --frost: #cde3f7;
+    --ice: #e8f4fd;
+    --sky: #64b5e8;
+    --glacier: #a8d4f0;
+    --white: #f7faff;
+    --warm: #f2c46d;
+    --muted: #8baabf;
+    --card-bg: rgba(17, 34, 64, 0.7);
+    --border: rgba(100, 181, 232, 0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--ink);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── SNOW CANVAS ── */
+  #snow-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.35;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.4;
+  }
+
+  /* ── NAVIGATION ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 0 clamp(1.5rem, 5vw, 4rem);
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(11, 15, 26, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo-snowflake {
+    font-size: 1.4rem;
+    animation: spin 20s linear infinite;
+    display: inline-block;
+    color: var(--sky);
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo-text span { color: var(--sky); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--sky); }
+
+  .nav-cta {
+    background: var(--sky);
+    color: var(--ink) !important;
+    padding: 0.45rem 1.2rem;
+    border-radius: 2px;
+    font-weight: 500 !important;
+    letter-spacing: 0.05em !important;
+    transition: background 0.2s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--frost) !important; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    padding: 100px clamp(1.5rem, 6vw, 6rem) 4rem;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-eyebrow-line {
+    width: 40px; height: 1px;
+    background: var(--sky);
+  }
+  .hero-eyebrow-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--sky);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero-title .highlight {
+    display: block;
+    background: linear-gradient(135deg, var(--sky) 0%, var(--glacier) 50%, var(--frost) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-title .italic-word {
+    font-style: italic;
+    color: var(--warm);
+    -webkit-text-fill-color: var(--warm);
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--glacier);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--sky);
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.85rem 2rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary:hover {
+    background: var(--frost);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(100, 181, 232, 0.3);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: var(--glacier);
+    text-decoration: none;
+    padding: 0.85rem 2rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+  .btn-secondary:hover {
+    border-color: var(--sky);
+    color: var(--sky);
+    transform: translateY(-2px);
+  }
+
+  .hero-visual {
+    position: relative;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .hero-phone-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-stats-float {
+    position: absolute;
+    top: 20%;
+    left: -60px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    animation: float 4s ease-in-out infinite;
+  }
+  .hero-stats-float .stat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--warm);
+    display: block;
+  }
+  .hero-stats-float .stat-label {
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .hero-badge-float {
+    position: absolute;
+    bottom: 25%;
+    right: -40px;
+    background: linear-gradient(135deg, rgba(100, 181, 232, 0.2), rgba(168, 212, 240, 0.1));
+    border: 1px solid rgba(100, 181, 232, 0.3);
+    backdrop-filter: blur(20px);
+    border-radius: 8px;
+    padding: 0.85rem 1.1rem;
+    animation: float 4s 2s ease-in-out infinite;
+  }
+  .hero-badge-float .badge-icon { font-size: 1.5rem; display: block; margin-bottom: 0.3rem; }
+  .hero-badge-float .badge-text { font-size: 0.7rem; color: var(--glacier); font-family: 'DM Mono', monospace; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .hero-img {
+    width: 100%;
+    max-width: 320px;
+    border-radius: 16px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px var(--border);
+    filter: drop-shadow(0 20px 40px rgba(100, 181, 232, 0.15));
+  }
+
+  /* ── TICKER ── */
+  .ticker-wrap {
+    position: relative;
+    z-index: 2;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: rgba(13, 27, 46, 0.9);
+    overflow: hidden;
+    padding: 0.75rem 0;
+  }
+  .ticker-inner {
+    display: flex;
+    gap: 0;
+    animation: ticker 30s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+  }
+  .ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0 3rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .ticker-item .dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--sky);
+    flex-shrink: 0;
+  }
+  .ticker-item .val { color: var(--sky); }
+  @keyframes ticker { to { transform: translateX(-50%); } }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    position: relative;
+    z-index: 2;
+    padding: clamp(3rem, 8vw, 7rem) clamp(1.5rem, 6vw, 6rem);
+  }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--sky);
+  }
+  .section-label span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--sky);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── DASHBOARD ── */
+  .dashboard-section { background: var(--deep); }
+
+  .dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .dashboard-meta {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(100, 181, 232, 0.1);
+    border: 1px solid rgba(100, 181, 232, 0.3);
+    border-radius: 20px;
+    padding: 0.3rem 0.85rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--sky);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .live-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #4ade80;
+    animation: pulse 2s ease infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  .participant-count {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+  .participant-count .big-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--warm);
+  }
+  .participant-count .sub-text {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* ── GRID CARDS ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.75rem;
+    backdrop-filter: blur(10px);
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--sky), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .card:hover { border-color: rgba(100, 181, 232, 0.35); transform: translateY(-2px); }
+  .card:hover::before { opacity: 1; }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.75rem;
+  }
+  .card-title {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--glacier);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .card-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    background: rgba(100, 181, 232, 0.1);
+    color: var(--sky);
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    letter-spacing: 0.08em;
+  }
+  .card-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── BAR CHART ── */
+  .bar-chart { display: flex; flex-direction: column; gap: 0.75rem; }
+  .bar-row { display: flex; align-items: center; gap: 0.75rem; }
+  .bar-label { font-size: 0.75rem; color: var(--muted); width: 120px; flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar-track { flex: 1; height: 8px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; position: relative; animation: barGrow 1.2s cubic-bezier(0.16,1,0.3,1) both; }
+  @keyframes barGrow { from { width: 0 !important; } }
+  .bar-fill.easy { background: linear-gradient(90deg, var(--sky), var(--glacier)); }
+  .bar-fill.hard { background: linear-gradient(90deg, #e07b54, #f0a882); }
+  .bar-fill.neutral { background: linear-gradient(90deg, var(--warm), #e8d89c); }
+  .bar-val { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--glacier); width: 28px; text-align: right; }
+
+  /* ── SPARKLINE-STYLE AREA ── */
+  .area-chart-wrap { height: 100px; position: relative; }
+  .area-svg { width: 100%; height: 100%; }
+
+  /* ── DONUT ── */
+  .donut-row { display: flex; align-items: center; gap: 1.5rem; }
+  .donut-legend { flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
+  .legend-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--muted); }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ── WEEKEND EFFECT ── */
+  .effect-bars { display: flex; align-items: flex-end; justify-content: space-around; height: 80px; gap: 0.5rem; padding-top: 0.5rem; }
+  .effect-col { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; flex: 1; }
+  .effect-bar-positive { background: linear-gradient(180deg, var(--sky), rgba(100,181,232,0.3)); border-radius: 3px 3px 0 0; width: 100%; transition: height 1s cubic-bezier(0.16,1,0.3,1); }
+  .effect-bar-negative { background: linear-gradient(0deg, #e07b54, rgba(224,123,84,0.3)); border-radius: 0 0 3px 3px; width: 100%; transition: height 1s cubic-bezier(0.16,1,0.3,1); }
+  .effect-zero { width: 100%; height: 1px; background: rgba(255,255,255,0.15); }
+  .effect-label { font-size: 0.6rem; color: var(--muted); text-align: center; margin-top: 0.2rem; }
+
+  /* ── WIDE CARD ── */
+  .card-wide { grid-column: 1 / -1; }
+
+  /* ── LINE CHART ── */
+  .line-chart-wrap { height: 140px; }
+  .line-svg { width: 100%; height: 100%; overflow: visible; }
+  .axis-label { font-size: 0.6rem; fill: var(--muted); font-family: 'DM Mono', monospace; }
+
+  /* ── PARTICIPANTS MOTIVATION BANNER ── */
+  .motivation-section {
+    background: linear-gradient(135deg, rgba(17,34,64,0.9), rgba(13,27,46,0.95));
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .motivation-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .motivation-steps { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+  .motivation-step {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .motivation-step.visible { opacity: 1; transform: none; }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: rgba(100,181,232,0.25);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 40px;
+  }
+  .step-content {}
+  .step-title { font-weight: 500; color: var(--white); margin-bottom: 0.35rem; font-size: 0.95rem; }
+  .step-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+  .streak-visual {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+  }
+  .streak-title { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--sky); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.25rem; }
+  .streak-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 1rem; }
+  .streak-day {
+    aspect-ratio: 1;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: background 0.3s;
+    position: relative;
+  }
+  .streak-day.done { background: rgba(100, 181, 232, 0.5); border-color: var(--sky); }
+  .streak-day.today { background: var(--warm); border-color: var(--warm); box-shadow: 0 0 12px rgba(242,196,109,0.4); }
+  .streak-day.today::after {
+    content: 'today';
+    position: absolute;
+    bottom: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.5rem;
+    color: var(--warm);
+    font-family: 'DM Mono', monospace;
+    white-space: nowrap;
+  }
+  .streak-quote {
+    font-size: 0.82rem;
+    color: var(--glacier);
+    line-height: 1.6;
+    border-left: 2px solid var(--sky);
+    padding-left: 1rem;
+    font-style: italic;
+  }
+
+  /* ── RECRUIT SECTION ── */
+  .recruit-section {}
+  .recruit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .recruit-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .recruit-card:hover { transform: translateY(-4px); border-color: rgba(100,181,232,0.4); }
+  .recruit-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+  .recruit-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.75rem; line-height: 1.2; }
+  .recruit-text { font-size: 0.82rem; color: var(--muted); line-height: 1.65; margin-bottom: 1.5rem; }
+  .recruit-card .btn-primary { font-size: 0.75rem; padding: 0.65rem 1.4rem; }
+
+  /* ── MEDIA SECTION ── */
+  .media-section { background: var(--deep); }
+  .media-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: center; }
+  .media-features { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2.5rem; }
+  .media-feature {
+    display: flex;
+    gap: 1rem;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--card-bg);
+    transition: border-color 0.3s;
+  }
+  .media-feature:hover { border-color: rgba(100,181,232,0.4); }
+  .media-feature-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .media-feature-title { font-size: 0.85rem; font-weight: 500; margin-bottom: 0.3rem; color: var(--white); }
+  .media-feature-text { font-size: 0.78rem; color: var(--muted); line-height: 1.55; }
+
+  .contact-card {
+    background: linear-gradient(135deg, rgba(17,34,64,0.9), rgba(13,27,46,0.95));
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem;
+  }
+  .contact-intro { font-size: 0.82rem; color: var(--muted); line-height: 1.65; margin-bottom: 2rem; }
+  .contact-item { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; }
+  .contact-item-label { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--sky); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.2rem; }
+  .contact-item-val { font-size: 0.85rem; color: var(--glacier); }
+  .contact-item-val a { color: var(--glacier); text-decoration: none; }
+  .contact-item-val a:hover { color: var(--sky); }
+
+  /* ── RESEARCH SECTION ── */
+  .research-section {}
+  .research-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 4rem; align-items: start; }
+  .research-body { font-size: 0.9rem; color: var(--glacier); line-height: 1.8; }
+  .research-body p + p { margin-top: 1.25rem; }
+  .research-body strong { color: var(--white); font-weight: 500; }
+
+  .research-sidebar { display: flex; flex-direction: column; gap: 1.25rem; }
+  .research-stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+  }
+  .research-stat-card .big { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; color: var(--sky); line-height: 1; margin-bottom: 0.4rem; }
+  .research-stat-card .small { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 2;
+    background: var(--ink);
+    border-top: 1px solid var(--border);
+    padding: 3rem clamp(1.5rem, 6vw, 6rem);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+  .footer-brand { display: flex; align-items: center; gap: 0.6rem; }
+  .footer-brand-icon { color: var(--sky); font-size: 1.2rem; }
+  .footer-brand-text { font-family: 'Playfair Display', serif; font-size: 0.9rem; color: var(--muted); }
+  .footer-copy { font-size: 0.75rem; color: rgba(139,170,191,0.5); }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: 0.75rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--sky); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── SCROLL PROGRESS ── */
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: var(--sky);
+    z-index: 200;
+    transition: width 0.1s;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 3rem; padding-top: 90px; }
+    .hero-visual { display: none; }
+    .motivation-grid, .media-grid, .research-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .recruit-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+<canvas id="snow-canvas"></canvas>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-snowflake">❄</span>
+    <span class="nav-logo-text">Winter <span>is Coming</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#dashboard">Dashboard</a></li>
+    <li><a href="#join">Join</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#media">Media</a></li>
+    <li><a href="#join" class="nav-cta">Participate</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span class="hero-eyebrow-text">KU Leuven · Citizen Science · Belgium</span>
+    </div>
+    <h1 class="hero-title">
+      <span class="highlight">Winter</span>
+      <span>is </span><span class="italic-word">coming</span>
+    </h1>
+    <p class="hero-desc">Europe is facing inflation, war, and an energy crisis. We're tracking the mental well-being of Flemish citizens through daily surveys — helping us understand how uncertainty shapes the human mind.</p>
+    <div class="hero-actions">
+      <a href="#join" class="btn-primary">Join the Study →</a>
+      <a href="#dashboard" class="btn-secondary">View Live Data</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-phone-wrapper">
+      <div class="hero-stats-float">
+        <span class="stat-val">287</span>
+        <span class="stat-label">Participants active</span>
+      </div>
+      <svg width="260" height="480" viewBox="0 0 260 480" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 30px 60px rgba(0,0,0,0.5));">
+        <rect x="8" y="8" width="244" height="464" rx="32" fill="#0d1b2e" stroke="#1e3a5f" stroke-width="1.5"/>
+        <rect x="16" y="16" width="228" height="448" rx="26" fill="#0b1829"/>
+        <rect x="90" y="20" width="80" height="8" rx="4" fill="#1e3a5f"/>
+        <rect x="28" y="60" width="204" height="14" rx="4" fill="#1e3a5f" opacity="0.5"/>
+        <rect x="28" y="82" width="160" height="10" rx="3" fill="#1e3a5f" opacity="0.3"/>
+        <rect x="28" y="110" width="204" height="90" rx="8" fill="#112240"/>
+        <!-- mini sparkline -->
+        <polyline points="36,185 60,165 84,170 108,155 132,162 156,148 180,152 204,140 220,143" stroke="#64b5e8" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M36,185 60,165 84,170 108,155 132,162 156,148 180,152 204,140 220,143 220,195 36,195Z" fill="url(#heroGrad)" opacity="0.3"/>
+        <defs>
+          <linearGradient id="heroGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#64b5e8"/>
+            <stop offset="100%" stop-color="transparent"/>
+          </linearGradient>
+        </defs>
+        <text x="36" y="125" fill="#8baabf" font-size="8" font-family="DM Mono, monospace">EMOTIONAL WELLBEING</text>
+        <text x="36" y="135" fill="#64b5e8" font-size="12" font-family="Playfair Display, serif" font-weight="700">67 / 100</text>
+        <rect x="28" y="218" width="96" height="60" rx="6" fill="#112240"/>
+        <text x="38" y="234" fill="#8baabf" font-size="7" font-family="DM Mono, monospace">WORRY LEVEL</text>
+        <text x="38" y="252" fill="#f2c46d" font-size="18" font-family="Playfair Display, serif" font-weight="700">34</text>
+        <text x="38" y="267" fill="#8baabf" font-size="7" font-family="DM Mono, monospace">↓ improving</text>
+        <rect x="136" y="218" width="96" height="60" rx="6" fill="#112240"/>
+        <text x="146" y="234" fill="#8baabf" font-size="7" font-family="DM Mono, monospace">EMOTION TODAY</text>
+        <text x="146" y="256" font-size="22">😌</text>
+        <text x="146" y="271" fill="#a8d4f0" font-size="7" font-family="DM Mono, monospace">Satisfied</text>
+        <rect x="28" y="292" width="204" height="100" rx="6" fill="#112240"/>
+        <text x="38" y="308" fill="#8baabf" font-size="7" font-family="DM Mono, monospace">TODAY'S QUESTION</text>
+        <text x="38" y="324" fill="#e8f4fd" font-size="9" font-family="DM Sans, sans-serif">How worried are you</text>
+        <text x="38" y="336" fill="#e8f4fd" font-size="9" font-family="DM Sans, sans-serif">about energy prices?</text>
+        <rect x="38" y="350" width="80" height="28" rx="4" fill="#64b5e8"/>
+        <text x="78" y="368" fill="#0b0f1a" font-size="8" font-family="DM Sans, sans-serif" text-anchor="middle" font-weight="600">Not at all</text>
+        <rect x="128" y="350" width="80" height="28" rx="4" fill="#1e3a5f"/>
+        <text x="168" y="368" fill="#a8d4f0" font-size="8" font-family="DM Sans, sans-serif" text-anchor="middle">Very much</text>
+        <rect x="28" y="406" width="204" height="40" rx="6" fill="#1e3a5f"/>
+        <text x="130" y="431" fill="#a8d4f0" font-size="9" font-family="DM Mono, monospace" text-anchor="middle">m-path.io</text>
+      </svg>
+      <div class="hero-badge-float">
+        <span class="badge-icon">📊</span>
+        <span class="badge-text">Daily Insights</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span class="ticker-item"><span class="dot"></span> Participants <span class="val">287</span></span>
+    <span class="ticker-item"><span class="dot"></span> Avg. Wellbeing <span class="val">67/100</span></span>
+    <span class="ticker-item"><span class="dot"></span> Avg. Worry <span class="val">34/100</span></span>
+    <span class="ticker-item"><span class="dot"></span> Financial Influence (hard) <span class="val">49/100</span></span>
+    <span class="ticker-item"><span class="dot"></span> Weekend Boost (Relaxed) <span class="val">+3.93pts</span></span>
+    <span class="ticker-item"><span class="dot"></span> Mask Prediction <span class="val">33/100</span></span>
+    <span class="ticker-item"><span class="dot"></span> Retail Prices Preference <span class="val">87/100</span></span>
+    <span class="ticker-item"><span class="dot"></span> Last Update <span class="val">01/10 01:30</span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-item"><span class="dot"></span> Participants <span class="val">287</span></span>
+    <span class="ticker-item"><span class="dot"></span> Avg. Wellbeing <span class="val">67/100</span></span>
+    <span class="ticker-item"><span class="dot"></span> Avg. Worry <span class="val">34/100</span></span>
+    <span class="ticker-item"><span class="dot"></span> Financial Influence (hard) <span class="val">49/100</span></span>
+    <span class="ticker-item"><span class="dot"></span> Weekend Boost (Relaxed) <span class="val">+3.93pts</span></span>
+    <span class="ticker-item"><span class="dot"></span> Mask Prediction <span class="val">33/100</span></span>
+    <span class="ticker-item"><span class="dot"></span> Retail Prices Preference <span class="val">87/100</span></span>
+    <span class="ticker-item"><span class="dot"></span> Last Update <span class="val">01/10 01:30</span></span>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<section class="section dashboard-section" id="dashboard">
+  <div class="section-inner">
+    <div class="dashboard-header reveal">
+      <div>
+        <div class="section-label"><span>Live Data</span></div>
+        <h2 class="section-title">Participant Dashboard</h2>
+      </div>
+      <div class="dashboard-meta">
+        <div class="live-badge"><span class="live-dot"></span> Live</div>
+        <div class="participant-count">
+          <span class="big-num">287</span>
+          <span class="sub-text">active participants</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+
+      <!-- Emotional Wellbeing over time -->
+      <div class="card card-wide reveal">
+        <div class="card-header">
+          <span class="card-title">Emotional Wellbeing Over Time</span>
+          <span class="card-tag">Daily · 0–100</span>
+        </div>
+        <p class="card-desc">Average daily emotional wellbeing score across groups. 0 = feeling very bad, 100 = feeling very good.</p>
+        <div class="line-chart-wrap">
+          <svg class="line-svg" viewBox="0 0 700 140" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="lineGrad1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#64b5e8" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#64b5e8" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="lineGrad2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e07b54" stop-opacity="0.25"/>
+                <stop offset="100%" stop-color="#e07b54" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <!-- Grid lines -->
+            <line x1="0" y1="35" x2="700" y2="35" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            <line x1="0" y1="70" x2="700" y2="70" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            <line x1="0" y1="105" x2="700" y2="105" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            <!-- Easy group area -->
+            <path d="M0,55 C40,52 80,48 140,45 C200,42 260,40 320,38 C380,36 440,34 500,36 C560,38 620,42 700,40 L700,140 L0,140Z" fill="url(#lineGrad1)"/>
+            <path d="M0,55 C40,52 80,48 140,45 C200,42 260,40 320,38 C380,36 440,34 500,36 C560,38 620,42 700,40" stroke="#64b5e8" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Hard group area -->
+            <path d="M0,80 C40,78 80,82 140,75 C200,68 260,72 320,70 C380,68 440,65 500,68 C560,71 620,74 700,72 L700,140 L0,140Z" fill="url(#lineGrad2)"/>
+            <path d="M0,80 C40,78 80,82 140,75 C200,68 260,72 320,70 C380,68 440,65 500,68 C560,71 620,74 700,72" stroke="#e07b54" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- X axis labels -->
+            <text x="0" y="135" class="axis-label">Oct</text>
+            <text x="162" y="135" class="axis-label">Jan</text>
+            <text x="324" y="135" class="axis-label">Mar</text>
+            <text x="490" y="135" class="axis-label">May</text>
+            <text x="660" y="135" class="axis-label">Jul</text>
+            <!-- Y axis labels -->
+            <text x="685" y="38" class="axis-label">75</text>
+            <text x="685" y="73" class="axis-label">50</text>
+            <text x="685" y="108" class="axis-label">25</text>
+          </svg>
+        </div>
+        <div style="display:flex; gap:1.5rem; margin-top:0.75rem;">
+          <div class="legend-item"><span class="legend-dot" style="background:#64b5e8"></span><span style="font-size:0.75rem;color:var(--muted)">Easy to get by</span></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#e07b54"></span><span style="font-size:0.75rem;color:var(--muted)">Difficult to get by</span></div>
+        </div>
+      </div>
+
+      <!-- Financial influence -->
+      <div class="card reveal">
+        <div class="card-header">
+          <span class="card-title">Financial Influence on Emotions</span>
+          <span class="card-tag">Biweekly</span>
+        </div>
+        <p class="card-desc">How strongly did your financial situation affect your emotions in the last two weeks?</p>
+        <div class="bar-chart">
+          <div class="bar-row">
+            <span class="bar-label">Easy to get by</span>
+            <div class="bar-track"><div class="bar-fill easy" style="width:33%"></div></div>
+            <span class="bar-val">33</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Difficult to get by</span>
+            <div class="bar-track"><div class="bar-fill hard" style="width:49%"></div></div>
+            <span class="bar-val">49</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Current affairs influence -->
+      <div class="card reveal">
+        <div class="card-header">
+          <span class="card-title">Current Affairs Influence</span>
+          <span class="card-tag">Biweekly</span>
+        </div>
+        <p class="card-desc">How strongly did current events affect your emotions in the last two weeks?</p>
+        <div class="bar-chart">
+          <div class="bar-row">
+            <span class="bar-label">Easy to get by</span>
+            <div class="bar-track"><div class="bar-fill easy" style="width:30%"></div></div>
+            <span class="bar-val">30</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Difficult to get by</span>
+            <div class="bar-track"><div class="bar-fill hard" style="width:30%"></div></div>
+            <span class="bar-val">30</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Emotion of the day - easy -->
+      <div class="card reveal">
+        <div class="card-header">
+          <span class="card-title">Emotion of the Day</span>
+          <span class="card-tag">Easy to get by</span>
+        </div>
+        <p class="card-desc">Most common reported daily emotion. Measured daily.</p>
+        <div class="donut-row">
+          <svg width="80" height="80" viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="30" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="14"/>
+            <circle cx="40" cy="40" r="30" fill="none" stroke="#64b5e8" stroke-width="14" stroke-dasharray="47 141" stroke-dashoffset="35" stroke-linecap="round"/>
+            <circle cx="40" cy="40" r="30" fill="none" stroke="#f2c46d" stroke-width="14" stroke-dasharray="47 141" stroke-dashoffset="-12" stroke-linecap="round"/>
+            <circle cx="40" cy="40" r="30" fill="none" stroke="#a8d4f0" stroke-width="14" stroke-dasharray="47 141" stroke-dashoffset="-59" stroke-linecap="round"/>
+            <circle cx="40" cy="40" r="30" fill="none" stroke="#e07b54" stroke-width="14" stroke-dasharray="47 141" stroke-dashoffset="-106" stroke-linecap="round"/>
+          </svg>
+          <div class="donut-legend">
+            <div class="legend-item"><span class="legend-dot" style="background:#64b5e8"></span>Happy 22%</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#f2c46d"></span>Excited 22%</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#a8d4f0"></span>Satisfied 33%</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#e07b54"></span>Other 22%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Emotion of the day - hard -->
+      <div class="card reveal">
+        <div class="card-header">
+          <span class="card-title">Emotion of the Day</span>
+          <span class="card-tag">Difficult to get by</span>
+        </div>
+        <p class="card-desc">Most common reported daily emotion. Measured daily.</p>
+        <div class="donut-row">
+          <svg width="80" height="80" viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="30" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="14"/>
+            <circle cx="40" cy="40" r="30" fill="none" stroke="#64b5e8" stroke-width="14" stroke-dasharray="47 141" stroke-dashoffset="35"/>
+            <circle cx="40" cy="40" r="30" fill="none" stroke="#6ec6a0" stroke-width="14" stroke-dasharray="47 141" stroke-dashoffset="-12"/>
+            <circle cx="40" cy="40" r="30" fill="none" stroke="#8baabf" stroke-width="14" stroke-dasharray="47 141" stroke-dashoffset="-59"/>
+            <circle cx="40" cy="40" r="30" fill="none" stroke="#e07b54" stroke-width="14" stroke-dasharray="47 141" stroke-dashoffset="-106"/>
+          </svg>
+          <div class="donut-legend">
+            <div class="legend-item"><span class="legend-dot" style="background:#64b5e8"></span>Happy 33%</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#6ec6a0"></span>Ok 33%</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#e07b54"></span>Down 33%</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#8baabf"></span>Other 0%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekend effect -->
+      <div class="card reveal">
+        <div class="card-header">
+          <span class="card-title">Weekend Effect</span>
+          <span class="card-tag">All participants</span>
+        </div>
+        <p class="card-desc">Bars above zero = feel better on weekends. Bars below = feel worse. Scale: –7 to +7 points.</p>
+        <div class="effect-bars" id="weekendBars">
+          <!-- filled by JS -->
+        </div>
+      </div>
+
+      <!-- Worrying over time -->
+      <div class="card reveal">
+        <div class="card-header">
+          <span class="card-title">Worry Levels Over Time</span>
+          <span class="card-tag">Daily · 0–100</span>
+        </div>
+        <p class="card-desc">How worried were participants today? Tracked daily across groups.</p>
+        <div class="line-chart-wrap" style="height:100px">
+          <svg class="line-svg" viewBox="0 0 700 100" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="worryGrad1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#64b5e8" stop-opacity="0.2"/>
+                <stop offset="100%" stop-color="transparent"/>
+              </linearGradient>
+            </defs>
+            <line x1="0" y1="50" x2="700" y2="50" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            <path d="M0,55 C80,58 160,50 240,48 C320,46 400,42 480,44 C560,46 630,48 700,46 L700,100 L0,100Z" fill="url(#worryGrad1)"/>
+            <path d="M0,55 C80,58 160,50 240,48 C320,46 400,42 480,44 C560,46 630,48 700,46" stroke="#64b5e8" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M0,70 C80,72 160,65 240,62 C320,59 400,56 480,58 C560,60 630,64 700,62" stroke="#e07b54" stroke-width="2" fill="none" stroke-dasharray="5,3" stroke-linecap="round"/>
+            <text x="0" y="95" class="axis-label">Oct</text>
+            <text x="330" y="95" class="axis-label">Mar</text>
+            <text x="660" y="95" class="axis-label">Jul</text>
+          </svg>
+        </div>
+        <div style="display:flex; gap:1.5rem; margin-top:0.75rem;">
+          <div class="legend-item"><span class="legend-dot" style="background:#64b5e8"></span><span style="font-size:0.75rem;color:var(--muted)">Easy</span></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#e07b54"></span><span style="font-size:0.75rem;color:var(--muted)">Difficult</span></div>
+        </div>
+      </div>
+
+      <!-- Crowd predictions -->
+      <div class="card reveal">
+        <div class="card-header">
+          <span class="card-title">Crowd Predictions</span>
+          <span class="card-tag">Probability 0–100</span>
+        </div>
+        <p class="card-desc">What participants think will happen. Measures both prediction probability and personal preference.</p>
+        <div class="bar-chart">
+          <div class="bar-row">
+            <span class="bar-label" title="Face masks on bus in Dec?">😷 Masks in Dec</span>
+            <div class="bar-track"><div class="bar-fill neutral" style="width:33%"></div></div>
+            <span class="bar-val">33</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" title="Retail prices fall by Feb?">🛒 Prices fall Feb</span>
+            <div class="bar-track"><div class="bar-fill neutral" style="width:29%"></div></div>
+            <span class="bar-val">29</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" title="Netherlands semi-finals WC?">⚽ NL Semi-final WC</span>
+            <div class="bar-track"><div class="bar-fill neutral" style="width:46%"></div></div>
+            <span class="bar-val">46</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PARTICIPANT MOTIVATION -->
+<section class="section motivation-section" id="participants">
+  <div class="section-inner">
+    <div class="motivation-grid">
+      <div>
+        <div class="section-label reveal"><span>For Participants</span></div>
+        <h2 class="section-title reveal">Your data is making a difference</h2>
+        <p class="hero-desc reveal" style="margin-bottom:0">Every daily survey you complete adds a data point that helps researchers understand the real-world psychological impact of this turbulent year. Here's why it matters:</p>
+        <div class="motivation-steps">
+          <div class="motivation-step reveal">
+            <span class="step-num">01</span>
+            <div class="step-content">
+              <div class="step-title">You shape the findings</div>
+              <div class="step-desc">Your daily responses directly influence the charts and trends shown on this page — the data is only meaningful because of participants like you.</div>
+            </div>
+          </div>
+          <div class="motivation-step reveal" style="transition-delay: 0.1s">
+            <span class="step-num">02</span>
+            <div class="step-content">
+              <div class="step-title">See your impact live</div>
+              <div class="step-desc">The dashboard above updates regularly so you can see how collective mood shifts over time — your contribution is visible in real time.</div>
+            </div>
+          </div>
+          <div class="motivation-step reveal" style="transition-delay: 0.2s">
+            <span class="step-num">03</span>
+            <div class="step-content">
+              <div class="step-title">One year, one picture</div>
+              <div class="step-desc">Consistent participation is crucial. Even a few minutes per day over the year creates an unprecedented portrait of collective wellbeing in Belgium.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="streak-visual">
+          <div class="streak-title">Your participation streak</div>
+          <div class="streak-grid" id="streakGrid">
+            <!-- filled by JS -->
+          </div>
+          <div class="streak-quote">"These turbulent times are hard for all of us. Your daily check-in helps science understand how — and helps society respond better."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECRUIT SECTION -->
+<section class="section" id="join">
+  <div class="section-inner">
+    <div class="section-label reveal"><span>Get Involved</span></div>
+    <h2 class="section-title reveal" style="max-width:600px">Belgium needs your voice in this research</h2>
+    <div class="recruit-grid">
+      <div class="recruit-card reveal">
+        <span class="recruit-icon">🇧🇪</span>
+        <div class="recruit-title">Flemish resident?</div>
+        <p class="recruit-text">If you live in Flanders and want to contribute to science while tracking your own wellbeing, join our year-long study. Takes just a few minutes each day via the m-Path app.</p>
+        <a href="#" class="btn-primary">Join Now →</a>
+      </div>
+      <div class="recruit-card reveal" style="transition-delay:0.1s">
+        <span class="recruit-icon">📱</span>
+        <div class="recruit-title">How it works</div>
+        <p class="recruit-text">Download the m-Path app, enroll in "Winter is Coming", and receive short daily surveys on your mood, worries, and outlook. All data is anonymised and used purely for research.</p>
+        <a href="#" class="btn-secondary" style="display:inline-flex; align-items:center; gap:.5rem;">Learn More</a>
+      </div>
+      <div class="recruit-card reveal" style="transition-delay:0.2s">
+        <span class="recruit-icon">🔬</span>
+        <div class="recruit-title">Backed by KU Leuven</div>
+        <p class="recruit-text">This study is conducted by researchers at KU Leuven using the m-Path platform — a validated tool for ambulatory emotional and mental health assessments.</p>
+        <a href="https://m-path.io" class="btn-secondary" style="display:inline-flex; align-items:center; gap:.5rem;" target="_blank">Visit m-Path</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH BACKGROUND -->
+<section class="section" id="research">
+  <div class="section-inner">
+    <div class="section-label reveal"><span>Why This Research?</span></div>
+    <div class="research-grid">
+      <div>
+        <h2 class="section-title reveal">Understanding a generation under pressure</h2>
+        <div class="research-body reveal">
+          <p>The importance of mental wellbeing in the current societal context cannot be overstated. While the subject has received exceptional academic and medical attention for years, the current state of affairs brings <strong>unique challenges</strong> — inflation, war, energy insecurity — that intersect in new ways.</p>
+          <p>Crises on a global scale affect everyone differently, and it's the full span of these effects that we intend to examine. With <strong>m-Path</strong> — a validated tool for ambulatory emotional and mental assessments — we track a large group of Flemish citizens in various social and financial situations throughout the year.</p>
+          <p>Daily measurements allow us to <strong>directly link emotional fluctuations to global or personal events</strong>, and through advanced data analysis we can understand how these (inter)national crises manifest in the Flemish psyche.</p>
+          <p>This study also investigates citizens' <strong>vision of the future</strong>. The "wisdom of the crowd" may generate predictions that offer an additional voice in debates typically reserved for experts only.</p>
+        </div>
+      </div>
+      <div class="research-sidebar reveal">
+        <div class="research-stat-card">
+          <div class="big">1 year</div>
+          <div class="small">Longitudinal tracking across seasons, crises, and life events — creating an unprecedented dataset of collective wellbeing</div>
+        </div>
+        <div class="research-stat-card">
+          <div class="big">Daily</div>
+          <div class="small">Surveys sent every day so that emotional fluctuations can be linked directly to news events and personal circumstances</div>
+        </div>
+        <div class="research-stat-card">
+          <div class="big">Crowd wisdom</div>
+          <div class="small">Aggregated predictions from hundreds of participants on real-world events — testing whether ordinary people can foresee the future</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEDIA SECTION -->
+<section class="section media-section" id="media">
+  <div class="section-inner">
+    <div class="media-grid">
+      <div>
+        <div class="section-label reveal"><span>For Journalists & Media</span></div>
+        <h2 class="section-title reveal">Covering mental health in Belgium?</h2>
+        <div class="media-features">
+          <div class="media-feature reveal">
+            <span class="media-feature-icon">📈</span>
+            <div>
+              <div class="media-feature-title">Live trend data</div>
+              <div class="media-feature-text">The dashboard above is updated regularly and shows real-time trends in emotional wellbeing, worry, and future outlook across different socioeconomic groups.</div>
+            </div>
+          </div>
+          <div class="media-feature reveal" style="transition-delay:0.1s">
+            <span class="media-feature-icon">🗂</span>
+            <div>
+              <div class="media-feature-title">Research summaries</div>
+              <div class="media-feature-text">We can provide press-ready summaries of key findings, methodology, and expert commentary from the KU Leuven research team.</div>
+            </div>
+          </div>
+          <div class="media-feature reveal" style="transition-delay:0.2s">
+            <span class="media-feature-icon">🎙</span>
+            <div>
+              <div class="media-feature-title">Researcher interviews</div>
+              <div class="media-feature-text">The study team is available for interviews, background briefings, and data interpretation. Reach out via the contact details below.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="contact-card">
+          <div class="section-label" style="margin-bottom:1rem"><span>Contact</span></div>
+          <h3 style="font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:1rem;">Get in touch</h3>
+          <p class="contact-intro">Whether you're a journalist, researcher, or prospective participant, we're happy to hear from you. Please reach out via email or through the m-Path platform.</p>
+          <div class="contact-item">
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-val"><a href="mailto:info@m-path.io">info@m-path.io</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div>
+              <div class="contact-item-label">Platform</div>
+              <div class="contact-item-val"><a href="https://m-path.io" target="_blank">m-path.io</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div>
+              <div class="contact-item-label">Institution</div>
+              <div class="contact-item-val">KU Leuven, Belgium</div>
+            </div>
+          </div>
+          <div style="margin-top:1.5rem">
+            <a href="mailto:info@m-path.io" class="btn-primary" style="font-size:0.75rem; padding:0.65rem 1.5rem;">Send a message →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <span class="footer-brand-icon">❄</span>
+    <span class="footer-brand-text">Winter is Coming · KU Leuven</span>
+  </div>
+  <span class="footer-copy">© 2022–2023 m-Path · KU Leuven. All rights reserved.</span>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Ethics</a>
+    <a href="https://m-path.io" target="_blank">m-path.io</a>
+  </div>
+</footer>
+
+<script>
+// ── SNOW ──
+(function() {
+  const canvas = document.getElementById('snow-canvas');
+  const ctx = canvas.getContext('2d');
+  let flakes = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for (let i = 0; i < 80; i++) {
+    flakes.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: Math.random() * 2 + 0.5,
+      speed: Math.random() * 0.6 + 0.2,
+      drift: (Math.random() - 0.5) * 0.3,
+      opacity: Math.random() * 0.6 + 0.2
+    });
+  }
+
+  function drawFlakes() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    flakes.forEach(f => {
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(200,225,255,${f.opacity})`;
+      ctx.fill();
+      f.y += f.speed;
+      f.x += f.drift;
+      if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
+      if (f.x > canvas.width) f.x = 0;
+      if (f.x < 0) f.x = canvas.width;
+    });
+    requestAnimationFrame(drawFlakes);
+  }
+  drawFlakes();
+})();
+
+// ── SCROLL PROGRESS ──
+window.addEventListener('scroll', () => {
+  const bar = document.getElementById('progress-bar');
+  const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  bar.style.width = pct + '%';
+});
+
+// ── REVEAL ON SCROLL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // also trigger motivation steps
+      if (e.target.classList.contains('motivation-step')) {
+        e.target.classList.add('visible');
+      }
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal, .motivation-step').forEach(el => observer.observe(el));
+
+// ── WEEKEND BARS ──
+(function() {
+  const data = [
+    { label: 'Happy', val: 2.1 },
+    { label: 'Excited', val: 1.4 },
+    { label: 'Relaxed', val: 3.93 },
+    { label: 'Stress', val: -4.2 },
+    { label: 'Down', val: -2.8 },
+    { label: 'Sad', val: -1.9 },
+    { label: 'Worry', val: -3.1 }
+  ];
+  const max = 7;
+  const container = document.getElementById('weekendBars');
+  if (!container) return;
+  data.forEach(d => {
+    const col = document.createElement('div');
+    col.className = 'effect-col';
+    const pct = Math.abs(d.val) / max * 60;
+    if (d.val > 0) {
+      col.innerHTML = `
+        <div class="effect-bar-positive" style="height:${pct}px"></div>
+        <div class="effect-zero"></div>
+        <div class="effect-label">${d.label}</div>`;
+    } else {
+      col.innerHTML = `
+        <div class="effect-zero" style="margin-top:60px;margin-bottom:0"></div>
+        <div class="effect-bar-negative" style="height:${pct}px"></div>
+        <div class="effect-label">${d.label}</div>`;
+    }
+    container.appendChild(col);
+  });
+})();
+
+// ── STREAK GRID ──
+(function() {
+  const grid = document.getElementById('streakGrid');
+  if (!grid) return;
+  const totalDays = 28;
+  const doneDays = 21;
+  for (let i = 0; i < totalDays; i++) {
+    const d = document.createElement('div');
+    d.className = 'streak-day';
+    if (i === doneDays) d.classList.add('today');
+    else if (i < doneDays) d.classList.add('done');
+    grid.appendChild(d);
+  }
+})();
+
+// ── SMOOTH SCROLL ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
