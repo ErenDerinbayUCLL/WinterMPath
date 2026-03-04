@@ -25,7 +25,7 @@ export default function IndexPage() {
             </Modal>
 
             <Splash setSpotlightOpen={setSpotlightOpen} />
-            {/*<Dashboard />*/}
+            <Dashboard />
             <Reasoning />
             <Contact setSpotlightOpen={setSpotlightOpen} />
         </>

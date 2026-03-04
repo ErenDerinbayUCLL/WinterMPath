@@ -15,7 +15,7 @@ export default function App({ Component, pageProps }: any) {
                     name="viewport"
                     content="minimum-scale=1, initial-scale=1, width=device-width, user-scalable=no"
                 />
-                <link rel="shortcut icon" href="/favicon.svg" />
+                <link rel="shortcut icon" href="/favicon.png" />
                 <link
                     href="https://fonts.googleapis.com/css2?family=DM+Sans&display=swap"
                     rel="stylesheet"
