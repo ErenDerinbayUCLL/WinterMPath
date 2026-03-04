@@ -10,7 +10,7 @@ export default function IndexPage() {
           <Header/>
 
           <Splash />
-          {/*<Dashboard />*/}
+          <Dashboard />
           <Reasoning />
           <Contact />
       </>

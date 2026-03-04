@@ -8,9 +8,9 @@ export const Contact = () => {
             justify="center"
             gap={0}
             bg="blue.9"
-            style={{ minHeight: 480, position: "relative", overflow: "hidden" }}
+            style={{ position: "relative", overflow: "hidden" }}
         >
-            <Stack align="center" gap={40} p={80} style={{ zIndex: 1, maxWidth: 720 }}>
+            <Stack align="center" gap={40} p={60} style={{ zIndex: 1, maxWidth: 720 }}>
                 {/* Label */}
                 <Group gap={10} align="center">
                     <Box style={{ width: 28, height: 1, backgroundColor: "#5594de" }} />
