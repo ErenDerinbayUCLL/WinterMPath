@@ -1,6 +1,7 @@
 import Header from "../components/Header";
 import Splash from "../components/Splash";
 import Dashboard from "../components/Dashboard";
+import Reasoning from "../components/Reasoning";
 
 export default function IndexPage() {
   return (
@@ -9,6 +10,7 @@ export default function IndexPage() {
 
           <Splash />
           <Dashboard />
+          <Reasoning />
       </>
   );
 }
