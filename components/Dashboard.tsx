@@ -108,8 +108,8 @@ export const Dashboard = () => {
     const currentAffairsBars = getCurrentAffairsBars(currentAffairsGroup);
 
     return (
-        <Stack p={50} pl={250} pr={250}>
-            <Group justify="space-between" bg="lightBlue.1">
+        <Stack p={50} pl={250} pr={250} style={{ borderBottom: "1px solid #cce0ff" }} bg="lightBlue.1">
+            <Group justify="space-between">
                 <Stack gap={0}>
                     <Group gap="xs">
                         <Box

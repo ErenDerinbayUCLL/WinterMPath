@@ -24,8 +24,8 @@ export const Reasoning = () => {
             p={64}
             justify="space-around"
             align="center"
-            style={{ borderBottom: "1px solid #1d6ab1" }}
-            bg="blue.9"
+            style={{ borderBottom: "1px solid #cce0ff" }}
+            bg="lightBlue.2"
         >
             {/* Left: Main copy */}
             <Stack w="48%" gap={32}>
@@ -35,12 +35,12 @@ export const Reasoning = () => {
                             style={{
                                 width: 28,
                                 height: 1,
-                                backgroundColor: "#79abE5",
+                                backgroundColor: "#1d6ab1",
                             }}
                         />
                         <Text
                             size="xs"
-                            c="blue.3"
+                            c="blue.5"
                             fw={500}
                             style={{ letterSpacing: "0.12em", textTransform: "uppercase" }}
                         >
@@ -50,7 +50,7 @@ export const Reasoning = () => {
 
                     <Text
                         fz={52}
-                        c="white"
+                        c="blue.9"
                         fw={700}
                         style={{
                             fontFamily: "'Georgia', serif",
@@ -63,33 +63,33 @@ export const Reasoning = () => {
                 </Stack>
 
                 {/* Divider */}
-                <Box style={{ height: 1, backgroundColor: "#155287" }} />
+                <Box style={{ height: 1, backgroundColor: "#cce0ff" }} />
 
                 <Stack gap={20}>
-                    <Text c="blue.3" lh={1.75} size="sm">
+                    <Text c="blue.7" lh={1.75} size="sm">
                         The importance of mental wellbeing in the current societal context cannot be overstated. While the subject has received exceptional academic and medical attention for years, the current state of affairs brings{" "}
-                        <Text span c="white" fw={600}>
+                        <Text span c="blue.9" fw={600}>
                             unique challenges
                         </Text>{" "}
                         — inflation, war, energy insecurity — that intersect in new ways.
                     </Text>
-                    <Text c="blue.3" lh={1.75} size="sm">
+                    <Text c="blue.7" lh={1.75} size="sm">
                         Crises on a global scale affect everyone differently, and it's the full span of these effects that we intend to examine. With{" "}
-                        <Text span c="white" fw={600}>
+                        <Text span c="blue.9" fw={600}>
                             m-Path
                         </Text>{" "}
                         — a validated tool for ambulatory emotional and mental assessments — we track a large group of Flemish citizens in various social and financial situations throughout the year.
                     </Text>
-                    <Text c="blue.3" lh={1.75} size="sm">
+                    <Text c="blue.7" lh={1.75} size="sm">
                         Daily measurements allow us to{" "}
-                        <Text span c="white" fw={600}>
+                        <Text span c="blue.9" fw={600}>
                             directly link emotional fluctuations to global or personal events,
                         </Text>{" "}
                         and through advanced data analysis we can understand how these crises manifest in the Flemish psyche.
                     </Text>
-                    <Text c="blue.3" lh={1.75} size="sm">
+                    <Text c="blue.7" lh={1.75} size="sm">
                         This study also investigates citizens'{" "}
-                        <Text span c="white" fw={600}>
+                        <Text span c="blue.9" fw={600}>
                             vision of the future.
                         </Text>{" "}
                         The "wisdom of the crowd" may generate predictions that offer an additional voice in debates typically reserved for experts only.
@@ -98,45 +98,44 @@ export const Reasoning = () => {
             </Stack>
 
             {/* Right: Info cards */}
-            <Stack w="34%" align="space-around" pt={8}>
+            <Stack w="34%" gap={16} pt={8}>
                 {sideInfo.map((info, index) => (
                     <Paper
                         key={index}
                         p="lg"
                         style={{
-                            backgroundColor: "rgba(21, 82, 135, 0.25)",
-                            border: "1px solid #1d6ab1",
+                            backgroundColor: "#ffffff",
+                            border: "1px solid #cce0ff",
                             borderRadius: 8,
-                            backdropFilter: "blur(4px)",
+                            boxShadow: "0 1px 6px rgba(29, 106, 177, 0.07)",
                         }}
                     >
                         <Stack gap={12}>
-                            <Group justify="space-between" align="flex-start">
+                            <Group justify="space-between" align="flex-end">
                                 <Text
-                                    fz={20}
-                                    c="blue.4"
-                                    fw={700}
+                                    fz={18}
+                                    c="blue.6"
+                                    fw={600}
                                     style={{ letterSpacing: "0.08em", textTransform: "uppercase" }}
                                 >
                                     {info.title}
                                 </Text>
                                 <Text
                                     fz={32}
-                                    c="blue.7"
+                                    c="blue.2"
                                     fw={700}
                                     style={{
                                         fontFamily: "'Georgia', serif",
                                         lineHeight: 1,
-                                        opacity: 0.6,
                                     }}
                                 >
                                     {info.number}
                                 </Text>
                             </Group>
 
-                            <Box style={{ height: 1, backgroundColor: "#1d6ab1" }} />
+                            <Box style={{ height: 1, backgroundColor: "#e7efff" }} />
 
-                            <Text c="blue.2" size="sm" lh={1.65}>
+                            <Text c="blue.7" size="sm" lh={1.65}>
                                 {info.desc}
                             </Text>
                         </Stack>
