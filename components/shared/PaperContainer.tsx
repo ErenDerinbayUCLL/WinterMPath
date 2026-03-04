@@ -3,19 +3,25 @@ import {Badge, Divider, Group, Paper, Text, Title} from '@mantine/core';
 
 interface Props {
     header: string;
+    belowHeader?: string;
     children: React.ReactNode;
-    topRight?: string;
+    topRight?: React.ReactNode;
 }
 
-const PaperContainer: React.FC<Props> = ({ header, children, topRight }) => (
-    <Paper radius="sm" withBorder p="xs" shadow="xs" bg="lightBlue.2">
+const PaperContainer: React.FC<Props> = ({ header, belowHeader, children, topRight }) => (
+    <Paper radius="sm" withBorder p="md" shadow="xs" bg="lightBlue.2">
         {/* Header */}
         <Group justify="space-between" align="center" pb={4}>
             <Text size="sm" c="blue" fw={200}>
                 {header.toUpperCase()}
             </Text>
-            {topRight && <Badge>{topRight}</Badge>}
+            {topRight && topRight}
         </Group>
+
+        {/* Below header */}
+        {belowHeader && (
+            <Text c="dimmed" size="sm">{belowHeader}</Text>
+        )}
 
         {/* Content */}
         {children}
