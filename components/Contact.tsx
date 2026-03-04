@@ -1,28 +1,32 @@
-import { Stack, Text, Box, Group, Button } from "@mantine/core";
-import { LucideMail, LucideArrowRight } from "lucide-react";
+import {Stack, Text, Box, Group, Button} from "@mantine/core";
+import {LucideMail, LucideArrowRight} from "lucide-react";
 
-export const Contact = () => {
+interface ContactProps {
+    setSpotlightOpen: (value: (((prevState: boolean) => boolean) | boolean)) => void
+}
+
+export const Contact = ({setSpotlightOpen}: ContactProps) => {
     return (
         <Stack
             align="center"
             justify="center"
             gap={0}
             bg="blue.9"
-            style={{ position: "relative", overflow: "hidden" }}
+            style={{position: "relative", overflow: "hidden"}}
         >
-            <Stack align="center" gap={40} p={60} style={{ zIndex: 1, maxWidth: 720 }}>
+            <Stack align="center" gap={40} p={60} style={{zIndex: 1, maxWidth: 720}}>
                 {/* Label */}
                 <Group gap={10} align="center">
-                    <Box style={{ width: 28, height: 1, backgroundColor: "#5594de" }} />
+                    <Box style={{width: 28, height: 1, backgroundColor: "#5594de"}}/>
                     <Text
                         size="xs"
                         c="blue.4"
                         fw={500}
-                        style={{ letterSpacing: "0.14em", textTransform: "uppercase" }}
+                        style={{letterSpacing: "0.14em", textTransform: "uppercase"}}
                     >
                         Get involved
                     </Text>
-                    <Box style={{ width: 28, height: 1, backgroundColor: "#5594de" }} />
+                    <Box style={{width: 28, height: 1, backgroundColor: "#5594de"}}/>
                 </Group>
 
                 {/* Hero headline */}
@@ -58,7 +62,8 @@ export const Contact = () => {
 
                 {/* Subtext */}
                 <Text c="white" ta="center" lh={1.75} size="sm" w={500}>
-                    If you live in Flanders and want to contribute to science while tracking your own wellbeing, join our year-long study. Takes just a few minutes each day via the{" "}
+                    If you live in Flanders and want to contribute to science while tracking your own wellbeing, join
+                    our year-long study. Takes just a few minutes each day via the{" "}
                     <Text span c="blue.3" fw={600}>m-Path</Text> app.
                 </Text>
 
@@ -68,8 +73,9 @@ export const Contact = () => {
                         size="md"
                         color="blue.5"
                         fw={400}
-                        rightSection={<LucideArrowRight size={15} />}
-                        style={{ letterSpacing: "0.06em" }}
+                        rightSection={<LucideArrowRight size={15}/>}
+                        style={{letterSpacing: "0.06em"}}
+                        onClick={() => setSpotlightOpen(true)}
                     >
                         JOIN THE STUDY
                     </Button>
@@ -86,11 +92,11 @@ export const Contact = () => {
                             backgroundColor: "rgba(14, 59, 93, 0.4)",
                         }}
                     >
-                        <LucideMail size={14} color="#79abE5" />
+                        <LucideMail size={14} color="#79abE5"/>
                         <Text
                             size="sm"
                             c="blue.3"
-                            style={{ fontFamily: "monospace", letterSpacing: "0.02em" }}
+                            style={{fontFamily: "monospace", letterSpacing: "0.02em"}}
                         >
                             winter-is-coming@kuleuven.be
                         </Text>
