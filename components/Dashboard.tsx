@@ -12,8 +12,13 @@ import {
     Text,
     Title
 } from "@mantine/core";
-import {AreaChart, BarChart} from '@mantine/charts';
-import {emotionalWellbeing, financialSituation, currentAffairsInfluence} from "../util/data";
+import {AreaChart, BarChart, RadarChart} from '@mantine/charts';
+import {
+    emotionalWellbeing,
+    financialSituation,
+    currentAffairsInfluence,
+    emotionOfTheDayGrouped
+} from "../util/data";
 import PaperContainer from "./shared/PaperContainer";
 import styles from '../styles/dashboard.module.css'
 import {useState} from "react";
@@ -22,6 +27,7 @@ export const Dashboard = () => {
     const [wellbeingGroup, setWellbeingGroup] = useState("financial_comfort");
     const [financialGroup, setFinancialGroup] = useState("financial_comfort")
     const [currentAffairsGroup, setCurrentAffairsGroup] = useState("financial_comfort");
+    const [emotionGroup, setEmotionGroup] = useState("financial_comfort");
 
     const groupOptions = [
         { label: "Financial comfort", value: "financial_comfort" },
@@ -52,27 +58,27 @@ export const Dashboard = () => {
         switch (groupOption) {
             case "financial_comfort":
                 return [
-                    { name: 'financially_comfortable', label: 'Easy to get by', color: 'indigo.6' },
+                    { name: 'financially_comfortable', label: 'Easy to get by', color: 'blue.4' },
                     { name: 'financially_strained', label: 'Difficult to get by', color: 'blue.6' },
                 ];
             case "stress_level":
                 return [
-                    { name: 'low_stress', label: 'Low stress', color: 'indigo.6' },
+                    { name: 'low_stress', label: 'Low stress', color: 'blue.4' },
                     { name: 'high_stress', label: 'High stress', color: 'blue.6' },
                 ];
             case "age":
                 return [
-                    { name: 'young', label: 'Young', color: 'indigo.6' },
+                    { name: 'young', label: 'Young', color: 'blue.4' },
                     { name: 'old', label: 'Older', color: 'blue.6' },
                 ];
             case "gender":
                 return [
-                    { name: 'male', label: 'Male', color: 'indigo.6' },
+                    { name: 'male', label: 'Male', color: 'blue.4' },
                     { name: 'female', label: 'Female', color: 'blue.6' },
                 ];
             case "student_status":
                 return [
-                    { name: 'student', label: 'Student', color: 'indigo.6' },
+                    { name: 'student', label: 'Student', color: 'blue.4' },
                     { name: 'non_student', label: 'Non-student', color: 'blue.6' },
                 ];
             default:
@@ -84,7 +90,7 @@ export const Dashboard = () => {
         const series = getSeriesForGroup(groupOption);
         return series.map((s, i) => ({
             label: s.label,
-            color: i === 0 ? 'blue' : 'indigo',
+            color: i === 0 ? 'blue' : 'blue.4',
             value: financialSituation.find(d => d.group === s.name)?.value ?? 0,
         }));
     };
@@ -93,7 +99,7 @@ export const Dashboard = () => {
         const series = getSeriesForGroup(groupOption);
         return series.map((s, i) => ({
             label: s.label,
-            color: i === 0 ? 'blue' : 'indigo',
+            color: i === 0 ? 'blue' : 'blue.4',
             value: currentAffairsInfluence.find(d => d.group === s.name)?.value ?? 0,
         }));
     };
@@ -144,7 +150,31 @@ export const Dashboard = () => {
                 />
             </PaperContainer>
 
-            <SimpleGrid cols={2} spacing={12}>
+            <PaperContainer
+                header={"Emotion of the day"}
+                belowHeader={"Most common reported daily emotion by group. Measured daily."}
+                topRight={makeGroupDropdown(emotionGroup, setEmotionGroup)}
+            >
+                <SimpleGrid cols={2} mt={8}>
+                    {getSeriesForGroup(emotionGroup).map((s) => (
+                        <Stack key={s.name} align="center" gap={0}>
+                            <Text size="sm" fw={600} c="dimmed">{s.label}</Text>
+                            <RadarChart
+                                w={300}
+                                h={280}
+                                data={emotionOfTheDayGrouped[s.name] ?? []}
+                                dataKey="emotion"
+                                series={[{ name: 'Value', color: s.color, opacity: 0.2 }]}
+                                withPolarGrid
+                                withPolarAngleAxis
+                                withTooltip
+                            />
+                        </Stack>
+                    ))}
+                </SimpleGrid>
+            </PaperContainer>
+
+            <Group grow>
                 <PaperContainer
                     header={"Financial situation"}
                     belowHeader={"How strongly did your financial situation affect your emotions in the last two weeks?"}
@@ -181,25 +211,7 @@ export const Dashboard = () => {
                         ))}
                     </Stack>
                 </PaperContainer>
-
-                <PaperContainer header={"Emotion of the day"}
-                                belowHeader={"Most common reported daily emotion. Measured daily."}
-                >
-                    <Text>Hello</Text>
-                </PaperContainer>
-
-                <PaperContainer header={"Weekend effect"}
-                                belowHeader={"Bars above zero = feel better on weekends. Bars below = feel worse. Scale: –7 to +7 points."}
-                >
-                    <Text>Hello</Text>
-                </PaperContainer>
-
-                <PaperContainer header={"Worry Levels Over Time"}
-                                belowHeader={"How worried were participants today? Tracked daily across groups."}
-                >
-                    <Text>Hello</Text>
-                </PaperContainer>
-            </SimpleGrid>
+            </Group>
         </Stack>
     );
 }

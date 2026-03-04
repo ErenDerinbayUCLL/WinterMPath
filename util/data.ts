@@ -56,3 +56,56 @@ export const currentAffairsInfluence = [
     { group: 'low_stress', value: 40 },
     { group: 'high_stress', value: 69 }
 ];
+
+export const emotionOfTheDayGrouped: Record<string, { emotion: string; Value: number }[]> = {
+    financially_comfortable: [
+        { emotion: 'Happy', Value: 65 }, { emotion: 'Excited', Value: 52 },
+        { emotion: 'Relaxed', Value: 60 }, { emotion: 'Stressed', Value: 28 },
+        { emotion: 'Sad', Value: 22 }, { emotion: 'Worried', Value: 25 }, { emotion: 'Neutral', Value: 38 },
+    ],
+    financially_strained: [
+        { emotion: 'Happy', Value: 42 }, { emotion: 'Excited', Value: 31 },
+        { emotion: 'Relaxed', Value: 35 }, { emotion: 'Stressed', Value: 58 },
+        { emotion: 'Sad', Value: 44 }, { emotion: 'Worried', Value: 51 }, { emotion: 'Neutral', Value: 46 },
+    ],
+    low_stress: [
+        { emotion: 'Happy', Value: 70 }, { emotion: 'Excited', Value: 55 },
+        { emotion: 'Relaxed', Value: 68 }, { emotion: 'Stressed', Value: 18 },
+        { emotion: 'Sad', Value: 20 }, { emotion: 'Worried', Value: 22 }, { emotion: 'Neutral', Value: 40 },
+    ],
+    high_stress: [
+        { emotion: 'Happy', Value: 35 }, { emotion: 'Excited', Value: 30 },
+        { emotion: 'Relaxed', Value: 28 }, { emotion: 'Stressed', Value: 72 },
+        { emotion: 'Sad', Value: 48 }, { emotion: 'Worried', Value: 60 }, { emotion: 'Neutral', Value: 42 },
+    ],
+    young: [
+        { emotion: 'Happy', Value: 55 }, { emotion: 'Excited', Value: 60 },
+        { emotion: 'Relaxed', Value: 45 }, { emotion: 'Stressed', Value: 44 },
+        { emotion: 'Sad', Value: 32 }, { emotion: 'Worried', Value: 36 }, { emotion: 'Neutral', Value: 38 },
+    ],
+    old: [
+        { emotion: 'Happy', Value: 60 }, { emotion: 'Excited', Value: 38 },
+        { emotion: 'Relaxed', Value: 62 }, { emotion: 'Stressed', Value: 30 },
+        { emotion: 'Sad', Value: 28 }, { emotion: 'Worried', Value: 32 }, { emotion: 'Neutral', Value: 45 },
+    ],
+    male: [
+        { emotion: 'Happy', Value: 57 }, { emotion: 'Excited', Value: 48 },
+        { emotion: 'Relaxed', Value: 54 }, { emotion: 'Stressed', Value: 35 },
+        { emotion: 'Sad', Value: 26 }, { emotion: 'Worried', Value: 30 }, { emotion: 'Neutral', Value: 44 },
+    ],
+    female: [
+        { emotion: 'Happy', Value: 59 }, { emotion: 'Excited', Value: 44 },
+        { emotion: 'Relaxed', Value: 50 }, { emotion: 'Stressed', Value: 42 },
+        { emotion: 'Sad', Value: 33 }, { emotion: 'Worried', Value: 38 }, { emotion: 'Neutral', Value: 39 },
+    ],
+    student: [
+        { emotion: 'Happy', Value: 50 }, { emotion: 'Excited', Value: 55 },
+        { emotion: 'Relaxed', Value: 40 }, { emotion: 'Stressed', Value: 50 },
+        { emotion: 'Sad', Value: 35 }, { emotion: 'Worried', Value: 42 }, { emotion: 'Neutral', Value: 36 },
+    ],
+    non_student: [
+        { emotion: 'Happy', Value: 62 }, { emotion: 'Excited', Value: 42 },
+        { emotion: 'Relaxed', Value: 58 }, { emotion: 'Stressed', Value: 32 },
+        { emotion: 'Sad', Value: 26 }, { emotion: 'Worried', Value: 28 }, { emotion: 'Neutral', Value: 44 },
+    ],
+};
