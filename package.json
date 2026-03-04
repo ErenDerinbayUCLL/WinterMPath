@@ -12,6 +12,8 @@
     "@mantine/charts": "^8.3.15",
     "@mantine/core": "8.3.15",
     "@mantine/hooks": "8.3.15",
+    "lucide": "^0.577.0",
+    "lucide-react": "^0.577.0",
     "next": "^15.5.12",
     "react": "19.1.1",
     "react-dom": "19.1.1",

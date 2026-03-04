@@ -15,7 +15,7 @@ export const Splash = () => {
                         Winter
                     </Text>
                     <Text
-                        fz="100" fw={700} fs="italic" c="gray"
+                        fz="100" fw={700} fs="italic" c="blue.9"
                         style={{
                             fontFamily: "'Georgia', serif",
                             lineHeight: 0.95,
