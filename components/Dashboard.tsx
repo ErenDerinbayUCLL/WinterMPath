@@ -160,7 +160,7 @@ export const Dashboard = () => {
                         <Stack key={s.name} align="center" gap={0}>
                             <Text size="sm" fw={600} c="dimmed">{s.label}</Text>
                             <RadarChart
-                                w={300}
+                                w={320}
                                 h={280}
                                 data={emotionOfTheDayGrouped[s.name] ?? []}
                                 dataKey="emotion"
